@@ -1,0 +1,17 @@
+name: Soulbreaker
+version: '${project.version}'
+main: dev.soulbreaker.SoulbreakerPlugin
+api-version: '1.21'
+author: You
+description: The Soulbreaker netherite sword - chains, mobility, and imprisonment.
+
+commands:
+  soulbreaker:
+    description: Give yourself or a player the Soulbreaker.
+    usage: /soulbreaker give [player]
+    permission: soulbreaker.give
+
+permissions:
+  soulbreaker.give:
+    description: Allows giving the Soulbreaker sword.
+    default: op
