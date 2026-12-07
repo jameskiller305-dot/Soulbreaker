@@ -19,11 +19,22 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Locate project folder
+        id: find
+        run: |
+          POM=$(find . -name pom.xml -not -path "*/target/*" | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "No pom.xml found in the repository"
+            exit 1
+          fi
+          echo "dir=$(dirname "$POM")" >> "$GITHUB_OUTPUT"
+
       - name: Build with Maven
+        working-directory: ${{ steps.find.outputs.dir }}
         run: mvn -B clean package
 
       - name: Upload plugin jar
         uses: actions/upload-artifact@v4
         with:
           name: Soulbreaker
-          path: target/Soulbreaker-*.jar
+          path: ${{ steps.find.outputs.dir }}/target/Soulbreaker-*.jar
